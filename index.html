@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sevgi Maktubi ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 20px;
+        max-width: 600px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      h1 {
+        color: #ff2d55;
+        margin-bottom: 15px;
+      }
+
+      p {
+        color: #444;
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .heart {
+        position: absolute;
+        bottom: -50px;
+        color: red;
+        font-size: 25px;
+        animation: float linear infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        background: #ff2d55;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>❤️ Sevgi Maktubi ❤️</h1>
+      <p>
+        Sen hayotimdagi eng qadrli insonlardan birisan. Har bir kunim sen bilan
+        yanada chiroyli va mazmunli. Sening tabassuming qalbimga quvonch olib
+        kiradi. Doimo baxtli bo'lishingni tilayman. 🌹
+      </p>
+
+      <button onclick="alert('Seni juda qadrlayman ❤️')">
+        Maktubni ochdim 💌
+      </button>
+    </div>
+
+    <audio autoplay loop>
+      <source
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <script>
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = 20 + Math.random() * 30 + "px";
+        heart.style.animationDuration = 4 + Math.random() * 5 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 9000);
+      }
+
+      setInterval(createHeart, 300);
+    </script>
+  </body>
+</html>
